@@ -1,0 +1,83 @@
+{
+    "Lagu Belajar Malam": {
+        "nama": "Lagu Belajar Malam",
+        "lagu": [
+            {
+                "videoId": "dQw4w9WgXcQ",
+                "judul": "Rick Astley - Never Gonna Give You Up (Official Video)",
+                "artis": "Rick Astley",
+                "durasiDetik": 213,
+                "gambar": ""
+            },
+            {
+                "videoId": "fJ9rUzIMcZQ",
+                "judul": "Queen - Bohemian Rhapsody (Official Video Remastered)",
+                "artis": "Queen Official",
+                "durasiDetik": 360,
+                "gambar": ""
+            },
+            {
+                "videoId": "kJQP7kiw5Fk",
+                "judul": "Luis Fonsi - Despacito ft. Daddy Yankee",
+                "artis": "Luis Fonsi",
+                "durasiDetik": 282,
+                "gambar": ""
+            },
+            {
+                "videoId": "JGwWNGJdvx8",
+                "judul": "Ed Sheeran - Shape of You (Official Music Video)",
+                "artis": "Ed Sheeran",
+                "durasiDetik": 263,
+                "gambar": ""
+            },
+            {
+                "videoId": "0S0gYCRWeSI",
+                "judul": "BEST OF SHEILA ON 7 - UNTUK MENEMANIMU BEKERJA / DI PAGI HARI YANG INDAH",
+                "artis": "SETH.",
+                "durasiDetik": 2535,
+                "gambar": "https://i.ytimg.com/vi/0S0gYCRWeSI/mqdefault.jpg"
+            },
+            {
+                "videoId": "jawwQYW9Y-Y",
+                "judul": "kucing joget mendengar gendang",
+                "artis": "Irwan",
+                "durasiDetik": 170,
+                "gambar": "https://i.ytimg.com/vi/jawwQYW9Y-Y/mqdefault.jpg"
+            }
+        ]
+    },
+    "Kosong Dulu": {
+        "nama": "Kosong Dulu",
+        "lagu": []
+    },
+    "Perjalanan": {
+        "nama": "Perjalanan",
+        "lagu": [
+            {
+                "videoId": "9bZkp7q19f0",
+                "judul": "PSY - GANGNAM STYLE M/V",
+                "artis": "officialpsy",
+                "durasiDetik": 252,
+                "gambar": ""
+            },
+            {
+                "videoId": "dGcGbF4ex5o",
+                "judul": "Sheila on 7 - Dan (Official Music Video)",
+                "artis": "Sony Music Entertainment Indonesia",
+                "durasiDetik": 284,
+                "gambar": "https://i.ytimg.com/vi/dGcGbF4ex5o/mqdefault.jpg"
+            },
+            {
+                "videoId": "LT0f5dw1jdE",
+                "judul": "もしもまたいつか - Moshimo Mata Itsuka (Mungkin Nanti) - Ariel Noah feat Ariel Nidji",
+                "artis": "Ariel Noah",
+                "durasiDetik": 265,
+                "gambar": "https://i.ytimg.com/vi/LT0f5dw1jdE/mqdefault.jpg"
+            }
+        ]
+    },
+    "Apapun": {
+        "nama": "Apapun",
+        "lagu": []
+    }
+}
