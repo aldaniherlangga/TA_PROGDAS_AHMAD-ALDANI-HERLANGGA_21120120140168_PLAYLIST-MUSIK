@@ -1,0 +1,855 @@
+/*
+   Tampilan Pemutar Playlist Musik.
+   Tema biru navy dan biru FT Undip.
+*/
+
+:root {
+    --latar: #01021f;
+    --navy: #000352;
+    --permukaan: #0a0f45;
+    --permukaan-2: #141c66;
+    --biru: #1055a4;
+    --biru-hover: #1a66c2;
+    --biru-terang: #9cc2f5;
+    --teks: #f2f4fa;
+    --redup: #a9b0cc;
+    --garis: rgba(255, 255, 255, 0.12);
+    --sukses-teks: #8be3b0;
+    --sukses-latar: rgba(60, 190, 120, 0.14);
+    --gagal-teks: #ffa49c;
+    --gagal-latar: rgba(255, 90, 80, 0.14);
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--latar);
+    color: var(--teks);
+    line-height: 1.5;
+}
+
+a { color: var(--biru-terang); }
+img { display: block; max-width: 100%; }
+a, button, select, label[for] { cursor: pointer; }
+
+:focus-visible {
+    outline: 2px solid var(--biru-terang);
+    outline-offset: 2px;
+}
+
+.ikon { flex-shrink: 0; }
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.info { margin: 0; color: var(--redup); }
+
+.jenis {
+    margin: 0 0 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* ---------- Tata letak utama ---------- */
+
+.aplikasi {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.samping {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 12px;
+    background: var(--navy);
+}
+
+.logo {
+    padding: 0 12px;
+    color: var(--teks);
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    color: var(--redup);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    color: var(--teks);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.menu a[aria-current="page"] {
+    color: var(--teks);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pustaka {
+    padding-top: 16px;
+    border-top: 1px solid var(--garis);
+}
+
+.label-pustaka {
+    margin: 0 0 8px;
+    padding: 0 12px;
+    color: var(--redup);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.kosong-kecil {
+    margin: 0;
+    padding: 0 12px;
+    color: var(--redup);
+    font-size: 0.9rem;
+}
+
+.pustaka ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pustaka a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    color: var(--teks);
+    text-decoration: none;
+}
+
+.pustaka a:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.pustaka a[aria-current="page"] {
+    color: var(--biru-terang);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pustaka .nama {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pustaka .jumlah {
+    flex-shrink: 0;
+    color: var(--redup);
+    font-size: 0.8rem;
+}
+
+.kanan {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.isi-utama {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 32px 40px 48px;
+}
+
+.kaki {
+    padding: 16px 40px 24px;
+    border-top: 1px solid var(--garis);
+    color: var(--redup);
+    font-size: 0.85rem;
+}
+
+/* ---------- Tombol ---------- */
+
+.tombol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    font: inherit;
+    font-weight: 700;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.tombol-utama {
+    color: #fff;
+    background: var(--biru);
+}
+
+.tombol-utama:hover {
+    background: var(--biru-hover);
+}
+
+.tombol-garis {
+    color: var(--teks);
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.tombol-garis:hover {
+    border-color: var(--teks);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.tombol-bahaya:hover {
+    color: var(--gagal-teks);
+    border-color: var(--gagal-teks);
+    background: var(--gagal-latar);
+}
+
+.tombol:active { transform: scale(0.97); }
+
+.tombol:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+}
+
+.tombol-besar {
+    min-height: 52px;
+    padding: 0 28px;
+    font-size: 1.05rem;
+}
+
+.tombol-ikon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: var(--redup);
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: background-color 0.15s, transform 0.1s;
+}
+
+.tombol-ikon:hover {
+    color: var(--gagal-teks);
+    background: var(--gagal-latar);
+}
+
+.tombol-ikon:active { transform: scale(0.92); }
+
+/* ---------- Pesan ---------- */
+
+.pesan {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-weight: 600;
+}
+
+.pesan a { color: inherit; }
+
+.pesan-sukses {
+    color: var(--sukses-teks);
+    background: var(--sukses-latar);
+}
+
+.pesan-gagal {
+    color: var(--gagal-teks);
+    background: var(--gagal-latar);
+}
+
+/* ---------- Form ---------- */
+
+.form-baris {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+    margin: 24px 0 32px;
+}
+
+.form-baris .kolom {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input[type=text],
+input[type=search],
+select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    color: var(--teks);
+    background: var(--permukaan);
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+}
+
+input::placeholder { color: #8a92b4; }
+
+input:hover,
+select:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+select option { background: var(--navy); }
+
+/* ---------- Sampul playlist ---------- */
+
+.sampul {
+    display: grid;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--permukaan-2);
+}
+
+.sampul img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sampul-mosaik {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.sampul-kosong {
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, var(--biru), var(--navy));
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+/* ---------- Beranda: kartu playlist ---------- */
+
+.grid-playlist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.kartu-playlist {
+    display: block;
+    padding: 12px;
+    color: var(--teks);
+    background: var(--permukaan);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.kartu-playlist:hover { background: var(--permukaan-2); }
+
+.kartu-playlist .nama {
+    display: block;
+    margin-top: 12px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kartu-playlist .info {
+    display: block;
+    font-size: 0.85rem;
+}
+
+.kosong-besar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 48px 16px;
+    color: var(--redup);
+    text-align: center;
+    border: 1px dashed var(--garis);
+    border-radius: 12px;
+}
+
+.kosong-besar .ikon {
+    width: 40px;
+    height: 40px;
+    color: var(--biru-terang);
+}
+
+.kosong-besar p {
+    max-width: 42ch;
+    margin: 0;
+}
+
+/* ---------- Halaman playlist ---------- */
+
+.kepala-playlist {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    margin: -32px -40px 24px;
+    padding: 48px 40px 28px;
+    background: linear-gradient(
+        180deg,
+        var(--biru) 0%,
+        rgba(16, 85, 164, 0.35) 65%,
+        rgba(16, 85, 164, 0) 100%
+    );
+}
+
+.kepala-playlist .sampul {
+    flex-shrink: 0;
+    width: 200px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.kepala-playlist h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.kepala-playlist .info {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.aksi form { margin: 0; }
+
+/* ---------- Daftar lagu playlist ---------- */
+
+.daftar-lagu > .baris-lagu {
+    display: grid;
+    grid-template-columns: 40px 28px 64px minmax(0, 1fr) 65px 44px;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 12px;
+}
+
+.daftar-lagu > .baris-lagu > a.tombol-ikon {
+    width: 40px;
+    height: 40px;
+    color: var(--biru-terang);
+}
+
+.daftar-lagu > .baris-lagu > a.tombol-ikon:hover {
+    color: #fff;
+    background: var(--biru);
+}
+
+.daftar-lagu > .baris-lagu > form {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+.daftar-lagu > .baris-lagu .teks {
+    min-width: 0;
+}
+
+.daftar-lagu > .baris-lagu .judul,
+.daftar-lagu > .baris-lagu .artis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Tampilan HP untuk daftar lagu playlist */
+@media (max-width: 600px) {
+    .daftar-lagu > .baris-lagu {
+        grid-template-columns: 40px 56px minmax(0, 1fr) auto 40px;
+        gap: 10px;
+        padding: 8px 4px;
+    }
+
+    .daftar-lagu > .baris-lagu .nomor {
+        display: none;
+    }
+
+    .daftar-lagu > .baris-lagu img {
+        width: 56px;
+        height: 32px;
+    }
+}
+
+/* ---------- Komponen baris lagu ---------- */
+
+.baris-lagu > a.tombol-ikon {
+    width: 40px;
+    height: 40px;
+    color: var(--biru-terang);
+}
+
+.baris-lagu > a.tombol-ikon:hover {
+    color: #fff;
+    background: var(--biru);
+}
+
+.baris-lagu .nomor {
+    color: var(--redup);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.baris-lagu img {
+    width: 64px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.baris-lagu .teks {
+    min-width: 0;
+}
+
+.baris-lagu .judul,
+.baris-lagu .artis {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.baris-lagu .judul {
+    color: var(--teks);
+    font-weight: 600;
+}
+
+.baris-lagu .artis {
+    color: var(--redup);
+    font-size: 0.875rem;
+}
+
+.baris-lagu .durasi {
+    flex-shrink: 0;
+    color: var(--redup);
+    font-size: 0.875rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.baris-lagu form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.baris-lagu.tanpa-nomor {
+    grid-template-columns: 64px minmax(0, 1fr) auto auto;
+}
+
+.baris-lagu select {
+    width: auto;
+    max-width: 180px;
+}
+
+/* ---------- Halaman putar ---------- */
+
+.halaman-putar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 20px;
+}
+
+.halaman-putar > * {
+    min-width: 0;
+}
+
+.player {
+    aspect-ratio: 16 / 9;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #000;
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.petunjuk {
+    margin: 12px 0 20px;
+    color: var(--redup);
+    font-size: 0.9rem;
+}
+
+/* ---------- Antrean lagu ---------- */
+
+.antrean {
+    min-width: 0;
+    padding: 16px 4px;
+    background: var(--permukaan);
+    border-radius: 10px;
+}
+
+.antrean h2 {
+    padding: 0 12px;
+}
+
+/* Play | Nomor | Thumbnail | Judul | Durasi */
+.antrean .baris-lagu {
+    display: grid;
+    grid-template-columns: 40px 28px 56px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+}
+
+.antrean .baris-lagu > a.tombol-ikon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    color: var(--biru-terang);
+}
+
+.antrean .baris-lagu > a.tombol-ikon:hover {
+    color: #fff;
+    background: var(--biru);
+}
+
+.antrean .baris-lagu img {
+    display: block;
+    flex-shrink: 0;
+    width: 56px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.antrean .baris-lagu .teks {
+    min-width: 0;
+}
+
+.antrean .baris-lagu .judul,
+.antrean .baris-lagu .artis {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.antrean .baris-lagu .durasi {
+    flex-shrink: 0;
+}
+
+.antrean .baris-lagu:hover {
+    background: var(--permukaan-2);
+}
+
+/* ---------- Layar sedang ---------- */
+
+/* Antrean pindah ke bawah agar tidak berdesakan */
+@media (max-width: 1000px) {
+    .halaman-putar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .antrean {
+        width: 100%;
+    }
+}
+
+/* ---------- Layar kecil / HP ---------- */
+
+@media (max-width: 600px) {
+    .aplikasi {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .samping {
+        z-index: 10;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 4px 8px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--garis);
+    }
+
+    .logo { padding: 0 4px; }
+
+    .menu { flex-direction: row; }
+
+    .menu a { padding: 0 10px; }
+
+    .pustaka { display: none; }
+
+    .isi-utama { padding: 20px 16px 40px; }
+
+    .kaki { padding: 16px; }
+
+    .kepala-playlist {
+        flex-direction: column;
+        align-items: flex-start;
+        margin: -20px -16px 20px;
+        padding: 28px 16px 20px;
+    }
+
+    .kepala-playlist .sampul { width: 140px; }
+
+    /* Daftar lagu: Play | Thumbnail | Judul | Durasi | Hapus */
+    .baris-lagu {
+        grid-template-columns: 40px 56px minmax(0, 1fr) auto 40px;
+        gap: 10px;
+        padding: 8px 4px;
+    }
+
+    .baris-lagu .nomor { display: none; }
+
+    .baris-lagu img {
+        width: 56px;
+        height: 32px;
+    }
+
+    /* Antrean HP: Play | Thumbnail | Judul | Durasi */
+    .antrean .baris-lagu {
+        grid-template-columns: 40px 56px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .antrean .baris-lagu .nomor {
+        display: none;
+    }
+
+    .antrean .baris-lagu img {
+        width: 56px;
+        height: 32px;
+    }
+
+    .baris-lagu.tanpa-nomor {
+        grid-template-columns: 56px minmax(0, 1fr) auto;
+    }
+
+    .baris-lagu.tanpa-nomor form {
+        grid-column: 1 / -1;
+    }
+
+    .baris-lagu.tanpa-nomor select {
+        flex: 1;
+        max-width: none;
+    }
+}
+
+/* ---------- Mengurangi animasi ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+
+    .tombol:active,
+    .tombol-ikon:active {
+        transform: none;
+    }
+}
+/* Tombol play bertumpuk di atas thumbnail antrean */
+.antrean .baris-lagu {
+    grid-template-columns: 56px minmax(0, 1fr) auto !important;
+    gap: 12px;
+}
+
+.antrean .baris-lagu > .nomor {
+    display: none;
+}
+
+.antrean .baris-lagu > img {
+    grid-column: 1;
+    grid-row: 1;
+    width: 56px;
+    height: 36px;
+    object-fit: cover;
+}
+
+.antrean .baris-lagu > a.tombol-ikon {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 1;
+    width: 56px;
+    height: 36px;
+    color: white;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+}
+
+.antrean .baris-lagu > a.tombol-ikon:hover {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.antrean .baris-lagu > .teks {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.antrean .baris-lagu > .durasi {
+    grid-column: 3;
+    grid-row: 1;
+}
